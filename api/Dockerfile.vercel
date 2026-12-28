@@ -1,0 +1,15 @@
+# The API as an online demo: SQLite files with made-up data instead of SQL Server, see IntecHub.Api/Data/DemoDatabase.cs.
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY IntecHub.Api/IntecHub.Api.csproj IntecHub.Api/
+RUN dotnet restore IntecHub.Api -r linux-x64 -p:PublishReadyToRun=true
+COPY IntecHub.Api IntecHub.Api
+RUN dotnet publish IntecHub.Api --no-restore -c Release -r linux-x64 --self-contained false -p:PublishReadyToRun=true -p:UseAppHost=false -o /out
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /out .
+ENV Demo__Enabled=true
+USER $APP_UID
+# Set PORT to 8080 in the project: a user without root rights may not be allowed to open port 80.
+CMD ["sh", "-c", "exec dotnet IntecHub.Api.dll --urls http://+:${PORT:-80}"]

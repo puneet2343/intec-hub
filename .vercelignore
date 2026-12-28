@@ -1,0 +1,15 @@
+private
+docs
+CLAUDE.md
+AGENTS.md
+README.md
+.git
+bin
+obj
+node_modules
+.next
+.env
+.env.*
+appsettings.Development.json
+IntecHub.Tests
+*.tsbuildinfo

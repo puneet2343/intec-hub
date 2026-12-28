@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Run with "dotnet", never through a generated .exe (some office antivirus tools block those). -->
+    <UseAppHost>false</UseAppHost>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

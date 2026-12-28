@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "./styles/base.css";
+@import "./styles/phone.css" screen and (max-width: 1023.98px);
+@import "./styles/pc.css" print, (min-width: 1024px);
+
+/* A list stays in place and turns pale while the next one loads. */
+.results { transition: opacity 0.2s ease; }
+[data-busy] ~ .results, [data-busy] .results { opacity: 0.5; pointer-events: none; }
+.page-in { animation: ios-page-in 0.25s ease-out backwards; }
+
+/* Lists: the same height and arrow as the other fields, everywhere. */
+select.form-select {
+  height: 44px;
+  padding-right: 38px;
+  appearance: none;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235B6576' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+}
+input.form-input { height: 44px; }
+.data-table.tight :is(th, td) { padding-left: 10px; padding-right: 10px; }
+.data-table :is(th, td):first-child, .data-table.tight :is(th, td):first-child { padding-left: 20px; }
+.data-table :is(th, td):last-child, .data-table.tight :is(th, td):last-child { padding-right: 20px; }
+
+/* Paper: white, no colour field, and no card cut in two. */
+@media print {
+  body, .adm-classic { background: #ffffff !important; }
+  .adm-classic::before { display: none !important; }
+  body.liquid .report-page :is(section, article) { background: #ffffff !important; box-shadow: none !important; border: 1px solid var(--color-gray-200) !important; break-inside: avoid !important; }
+  .report-page .recharts-responsive-container { margin: 0 auto; }
+}
